@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="קורס דיגיטלי לבניית ציפורניים בטיפסים הפוכים, מאת יובל מוש">
+<meta name="robots" content="noindex">
+<title>Quick Tips – קורס טיפסים הפוכים | יובל מוש</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=Assistant:wght@400;700;800&display=swap">
+<style>
+/* Layout: one narrow reading column like a personal letter, blush ground, a single deep-plum "stage" band for the reveal + price. */
+:root{
+  --blush:#F4E7E4;      /* page ground */
+  --paper:#FFFBFA;      /* raised panels */
+  --plum:#3E1F2A;       /* deep stage + main text */
+  --ink:#4B2F37;        /* running text */
+  --rose:#A8665A;       /* rose-gold accent (hooks, numbers) */
+  --rose-soft:#E9CFC8;  /* rules, soft fills */
+  --cta:#B4534A;        /* button */
+  --ok:#3F7D5B; --no:#B4534A;
+  --display:"Rubik","Heebo",Arial,sans-serif;
+  --body:"Rubik","Heebo",Arial,sans-serif;
+  --dw:800;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--blush);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.6;direction:rtl;text-align:center}
+img{max-width:100%;height:auto;display:block;margin-inline:auto}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+h1,h2,h3{font-family:var(--display);color:var(--plum);text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.15;font-weight:var(--dw)}
+h2{font-size:clamp(26px,5.6vw,36px);line-height:1.2;font-weight:var(--dw);margin-bottom:18px}
+h3,h4,.big-line,.secret .q,.stat .n,.price-box .now{font-weight:var(--dw)!important}
+h3.hook{font-size:22px;color:var(--rose);font-weight:700;margin:34px 0 8px}
+p{margin:0 0 14px}
+.lines p{margin:0 0 6px}
+.gap{height:14px}
+b,strong{color:var(--plum);font-weight:800}
+.whisper{color:var(--rose);font-style:italic}
+.pre{display:inline-block;font-size:16px;font-weight:700;color:var(--rose);border-bottom:1px solid var(--rose-soft);padding-bottom:6px;margin-bottom:18px;letter-spacing:.2px}
+.logo{width:310px;margin-bottom:10px}
+.hero{padding-top:28px}
+.hero .sub{font-size:20px;margin-top:16px}
+.hero-img{border-radius:14px;margin:26px auto 22px;box-shadow:0 18px 40px -24px rgba(62,31,42,.45)}
+.proof-strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:15px;font-weight:700;color:var(--plum);margin-top:6px}
+.proof-strip span{background:var(--paper);border:1px solid var(--rose-soft);border-radius:999px;padding:6px 14px}
+
+.btn{display:inline-block;background:var(--cta);color:#fff;font-family:var(--body);font-weight:800;font-size:21px;text-decoration:none;padding:17px 30px;border-radius:12px;border:0;cursor:pointer;box-shadow:0 10px 22px -12px rgba(180,83,74,.9);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.under-btn{font-size:14px;color:var(--rose);margin-top:10px}
+.cta-block{margin-top:30px}
+
+.qs{list-style:none;padding:0;margin:20px auto;max-width:440px;text-align:right}
+.qs li{background:var(--paper);border-radius:10px;padding:12px 16px;margin-bottom:8px;font-weight:600}
+.fig{margin:22px auto 8px;border-radius:12px}
+.cap{font-size:14px;color:var(--rose);margin-bottom:18px}
+.big-line{font-family:var(--display);font-size:clamp(26px,6vw,34px);color:var(--plum);font-weight:900;margin:22px 0}
+.secret{background:var(--paper);border:1px solid var(--rose-soft);border-radius:16px;padding:26px 20px;margin:26px 0}
+.secret .q{font-family:var(--display);font-size:24px;color:var(--plum);font-weight:700;line-height:1.35}
+
+/* stage band */
+.stage{background:var(--plum);color:#F6E8E4}
+.stage h2,.stage h3,.stage b,.stage strong{color:#fff}
+.stage .pre{color:#E7B9AD;border-color:rgba(231,185,173,.35)}
+.stage .whisper{color:#E7B9AD}
+.mock{margin:20px auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0}
+.stat{border:1px solid rgba(231,185,173,.35);border-radius:12px;padding:12px 6px}
+.stat .n{font-family:var(--display);font-size:28px;color:#fff;font-weight:900;line-height:1.1}
+.stat .l{font-size:14px;color:#E7B9AD}
+.see{background:rgba(255,255,255,.06);border:1px solid rgba(231,185,173,.35);border-radius:18px;padding:22px 16px;margin:8px 0 22px}
+.see h3{font-size:24px;margin-bottom:16px;color:#fff}
+.see-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.see-grid>div{display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0}
+.see-grid .si{width:52px;height:52px;border-radius:50%;background:rgba(243,201,190,.15);display:grid;place-items:center;font-size:24px;margin-bottom:4px}
+.see-grid b{color:#fff;font-size:18px}
+.see-grid span{font-size:15px;color:#E7B9AD;line-height:1.45}
+@media (max-width:520px){.see-grid{grid-template-columns:1fr}}
+.teaser{margin:6px 0 26px}
+.teaser video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#2a141c;box-shadow:0 20px 44px -24px rgba(0,0,0,.7);border:1px solid rgba(231,185,173,.35)}
+/* hero v2 */
+.hero-grid{max-width:1080px;display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
+.hero-text{min-width:0}
+.hero-checks{list-style:none;padding:0;margin:20px auto 4px;display:inline-flex;flex-direction:column;gap:8px;text-align:right;font-weight:700;color:var(--plum);font-size:19px}
+.hero-checks span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--plum);color:#fff;font-size:14px;margin-left:8px}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:15px;font-weight:700;color:var(--ink)}
+.hero-quote{margin:24px auto 0;max-width:420px;background:var(--paper);border-radius:14px;padding:14px 18px;font-weight:700;color:var(--plum);font-size:18px;box-shadow:0 10px 24px -20px rgba(62,31,42,.6)}
+.hero-quote cite{display:block;font-style:normal;font-weight:400;font-size:14px;color:var(--rose);margin-top:4px}
+.hero-media{position:relative;min-width:0}
+.hero-media .hero-img{margin:0 auto}
+.hero-wrap{position:relative;max-width:400px;margin:0 auto}
+.hero-vid{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:var(--rose-soft);border:6px solid var(--paper)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:480px;padding-block:10px 24px}
+.vcard{margin:0;position:relative;min-width:0}
+.vcard .hero-vid{border-width:5px;box-shadow:0 22px 40px -24px rgba(62,31,42,.65)}
+.v1{transform:rotate(-3deg) translateY(18px)}
+.v2{transform:rotate(3deg)}
+.vcard figcaption{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(62,31,42,.85);color:#fff;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;max-width:420px;font-family:var(--display);font-size:15px;color:var(--plum);animation:chip .6s 1.4s ease-out both}
+.flow span{white-space:nowrap}
+.flow span:last-child{color:var(--cta)}
+.flow i{flex:1;min-width:16px;max-width:46px;border-top:2px dotted var(--rose);position:relative}
+.flow i::after{content:"";position:absolute;left:-2px;top:-5px;border:4px solid transparent;border-right-color:var(--rose)}
+.vid-tag{position:absolute;top:14px;right:14px;background:rgba(62,31,42,.82);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+.badge-250{position:absolute;bottom:-14px;right:10px;background:var(--paper);border-radius:14px;padding:10px 16px;box-shadow:0 14px 30px -16px rgba(62,31,42,.55);display:flex;flex-direction:column;align-items:center;animation:chip .6s 1.4s ease-out both}
+.badge-250 b{font-family:var(--display);font-size:30px;color:var(--cta);line-height:1}
+.badge-250 span{font-size:13px;font-weight:700;color:var(--plum)}
+/* phone: put the videos right under the headline */
+@media (max-width:899px){
+  .hero-grid{display:flex;flex-direction:column;align-items:center;gap:0}
+  .hero-text{display:contents}
+  .hero .logo{order:1;width:240px;margin-bottom:6px}
+  .hero .pre{order:2;font-size:15px;margin-bottom:12px}
+  .hero h1{order:3;font-size:clamp(28px,7.6vw,36px)}
+  .hero-media{order:4;width:100%;margin-top:18px}
+  .hero-checks{order:5;margin-top:22px}
+  .hero .sub{order:6}
+  .hero .cta-block{order:7;margin-top:20px}
+  .hero-quote{order:8}
+  .duo{max-width:400px;gap:12px;padding-block:6px 10px}
+  .vcard figcaption{font-size:12px;padding:4px 10px;bottom:10px}
+}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1.1fr .9fr;text-align:right}
+  .hero .logo{margin-inline:0}
+  .hero .pre{display:block}
+  .hero-checks{display:flex}
+  .trust{justify-content:flex-start}
+  .hero-quote{margin-inline:0}
+  .hero .cta-block{text-align:right}
+}
+.statband{padding-block:26px;background:var(--paper);border-block:1px solid var(--rose-soft)}
+.statband .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:900px}
+.sb{display:flex;flex-direction:column;align-items:center;min-width:0}
+.sb b{font-family:var(--display);font-size:34px;color:var(--plum);line-height:1.1}
+.sb span{font-size:14px;color:var(--rose);font-weight:700}
+@media (max-width:560px){.statband .wrap{grid-template-columns:repeat(2,1fr);row-gap:18px}}
+/* student message next to chapters */
+.dm{background:#fff;border-radius:16px;padding:14px;margin:-6px auto 22px;max-width:420px;box-shadow:0 12px 26px -20px rgba(62,31,42,.55)}
+.dm .lbl{font-size:14px;font-weight:800;color:var(--rose);margin-bottom:8px}
+.dm img{border-radius:10px;max-height:420px;width:auto}
+/* before / now */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:24px 0}
+.vs .card{border-radius:16px;padding:18px 12px;display:flex;flex-direction:column;gap:4px;justify-content:center;min-width:0}
+.vs .then{background:var(--paper);color:var(--ink)}
+.vs .now2{background:var(--plum);color:#fff}
+.vs .now2 b{color:#fff}
+.vs .lab{font-size:14px;font-weight:800;letter-spacing:.3px;color:var(--rose)}
+.vs .now2 .lab{color:#F3C9BE}
+.vs b{font-family:var(--display);font-size:30px;line-height:1.15}
+.vs .arrow{display:grid;place-items:center;font-size:28px;color:var(--rose)}
+.math{background:var(--paper);border-radius:16px;padding:20px 16px;margin-top:6px}
+.math .eq{font-family:var(--display);font-size:24px;color:var(--plum);font-weight:var(--dw)}
+.todo{background:#FFF3C4;border:2px dashed #D9A900;color:#5C4700;border-radius:10px;padding:2px 8px;font-weight:800;font-family:"Assistant",Arial,sans-serif;font-size:.8em;white-space:nowrap}
+.todo-box{background:#FFF8DB;border:2px dashed #D9A900;color:#5C4700;border-radius:14px;padding:14px;margin:16px 0;font-size:16px;font-weight:700}
+/* bonus values + stack */
+.bonus .val{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;background:#EAF4EE;color:var(--ok);border-radius:999px;padding:3px 10px}
+@media (max-width:560px){
+  section .bonus-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+  .bonus-grid .bonus{flex:0 0 72%;scroll-snap-align:center}
+  .swipe{display:block!important}
+}
+.swipe{display:none;font-size:14px;color:var(--rose);font-weight:700;margin-top:6px}
+.stack{list-style:none;padding:0;margin:16px auto;text-align:right;max-width:440px}
+.stack li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--rose-soft);font-size:16px}
+.stack li span:last-child{font-weight:800;color:var(--plum);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stack .tot{border-bottom:0;font-size:18px;padding-top:12px}
+.stack .tot span{color:var(--cta)!important;font-weight:900}
+.secure{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:12px;font-size:14px;font-weight:700;color:var(--ink)}
+/* letter */
+.letter{background:var(--paper);border-radius:20px;padding:30px 22px;text-align:center;box-shadow:0 18px 40px -30px rgba(62,31,42,.6)}
+.letter h2{text-align:center}
+.letter .sign{font-family:var(--display);font-size:26px;color:var(--plum);margin-top:16px}
+.letter .sign small{display:block;font-family:var(--body);font-size:14px;color:var(--rose)}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0 8px}
+.gallery figure{margin:0;position:relative;min-width:0}
+.gallery img,.gallery video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:5px solid var(--paper);box-shadow:0 18px 34px -24px rgba(62,31,42,.6)}
+.gallery figcaption{position:absolute;bottom:12px;left:0;right:0;margin-inline:auto;width:max-content;background:rgba(62,31,42,.82);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.note{position:relative;margin:4px auto 30px;max-width:340px;background:#fff;padding:14px 14px 16px;border-radius:4px;box-shadow:0 16px 30px -22px rgba(62,31,42,.6);transform:rotate(1.5deg)}
+.note.tilt-l{transform:rotate(-1.5deg)}
+.note img{border-radius:2px;max-height:400px;width:auto}
+.note .tape{position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(233,207,200,.85);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.note figcaption{font-family:var(--display);font-weight:var(--dw);color:var(--rose);font-size:20px;line-height:1.35;margin-top:12px;text-wrap:balance}
+.bars{background:var(--paper);border-radius:18px;padding:22px 18px 14px;margin-top:20px;text-align:right}
+.bar-row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:14px}
+.bar-lab{font-weight:800;color:var(--plum);font-size:16px;line-height:1.2}
+.bar-lab small{display:block;font-weight:400;color:var(--rose);font-size:13px}
+.bar-track{background:var(--blush);border-radius:999px;height:40px;overflow:hidden;min-width:0}
+.bar{height:100%;border-radius:999px;display:flex;align-items:center;padding-inline:14px;font-weight:800;font-size:15px;white-space:nowrap}
+.bar.long{width:100%;background:#CDB8BC;color:var(--plum)}
+.bar.short{width:55%;background:var(--cta);color:#fff}
+.bar-note{font-size:13px;color:var(--rose);text-align:center;margin:4px 0 0}
+@supports (animation-timeline:view()){.bar{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 40%;transform-origin:right}}
+@keyframes grow{from{transform:scaleX(.1)}to{transform:none}}
+.pay3{display:inline-block;margin-top:10px;background:var(--blush);color:var(--plum);font-weight:800;font-size:16px;padding:6px 16px;border-radius:999px}
+.xv{list-style:none;padding:0;margin:20px auto;max-width:360px;text-align:right;font-size:20px;font-weight:700}
+.xv li{padding:6px 0}
+.xv .x{color:#F09A8E}.xv .v{color:#9FD7B6}
+
+.mod{background:var(--paper);border-radius:18px;padding:24px 20px 22px;margin:0 0 22px;text-align:center}
+.mod .tag{font-size:14px;font-weight:800;color:var(--rose);letter-spacing:.4px}
+.mod h3{font-size:26px;margin:2px 0 4px}
+.mod .what{font-weight:600;margin-bottom:14px}
+.mod img{border-radius:10px;margin:0 auto 14px}
+.mod .frac{font-size:15px;color:var(--rose);font-weight:700;margin-bottom:6px}
+.mod ul{margin:0;padding:0;list-style:none}
+.mod li{margin-bottom:8px}
+.mod li::before{content:"✦ ";color:var(--rose)}
+
+.bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.bonus{background:var(--paper);border-radius:14px;padding:10px 10px 14px;text-align:center;min-width:0}
+.bonus img{border-radius:10px;aspect-ratio:1/1;object-fit:cover;width:100%;margin-bottom:8px}
+.soon-wrap{position:relative}
+.soon{position:absolute;top:10px;right:10px;background:var(--plum);color:#fff;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.bonus h4{margin:0 0 4px;font-family:var(--display);color:var(--plum);font-size:18px;line-height:1.25}
+.bonus p{font-size:15px;margin:0;line-height:1.45}
+.cert{max-width:420px;border-radius:12px;margin:26px auto 6px;box-shadow:0 14px 30px -22px rgba(62,31,42,.5)}
+
+.for{text-align:right;max-width:520px;margin:0 auto}
+.for li{margin-bottom:10px}
+.notfor{background:var(--paper);border-right:4px solid var(--no);border-radius:10px;padding:14px 16px;text-align:right;margin-top:18px;font-size:17px}
+
+.price-box{background:var(--paper);color:var(--ink);border-radius:20px;padding:30px 20px;margin-top:26px}
+.stage .price-box b{color:var(--cta)}
+.price-box .old{font-size:22px;text-decoration:line-through;color:#9A7A7F}
+.price-box .now{font-family:var(--display);font-size:64px;font-weight:900;color:var(--cta);line-height:1}
+.price-box .now small{font-size:26px}
+.inc{list-style:none;padding:0;margin:18px auto;text-align:right;max-width:400px}
+.inc li{padding:5px 0;border-bottom:1px dashed var(--rose-soft)}
+
+.anchor{text-align:right;max-width:460px;margin:20px auto;background:rgba(255,255,255,.06);border:1px solid rgba(231,185,173,.3);border-radius:14px;padding:16px 18px}
+.anchor div{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.anchor div span:last-child{font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+details{background:var(--paper);border-radius:12px;margin-bottom:10px;text-align:right;padding:0 18px}
+summary{cursor:pointer;font-weight:800;color:var(--plum);padding:16px 0;list-style:none;position:relative;padding-left:26px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;left:0;top:13px;font-size:24px;color:var(--rose)}
+details[open] summary::after{content:"–"}
+details p,details ul{margin-top:0;padding-bottom:6px}
+
+form{background:var(--paper);border-radius:18px;padding:24px 18px;margin-top:22px;text-align:right}
+form label{display:block;font-weight:700;color:var(--plum);font-size:16px;margin-bottom:4px}
+form input[type=text],form input[type=email],form input[type=tel]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1px solid var(--rose-soft);border-radius:10px;background:#fff;margin-bottom:14px}
+form .chk{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:400;margin:4px 0 18px}
+form .btn{width:100%}
+.msg{margin-top:12px;font-weight:700;color:var(--ok);text-align:center}
+.ps{text-align:right;font-size:18px;border-top:1px solid var(--rose-soft);padding-top:20px;margin-top:34px}
+footer{font-size:13px;color:#9A7A7F;padding-block:30px}
+@media (max-width:480px){
+  body{font-size:18px}
+  .bonus-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+/* ---------- animations ---------- */
+@keyframes down{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes glow{0%,100%{box-shadow:0 10px 22px -12px rgba(180,83,74,.9),0 0 0 0 rgba(180,83,74,.45)}50%{box-shadow:0 10px 22px -12px rgba(180,83,74,.9),0 0 0 12px rgba(180,83,74,0)}}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes chip{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+.hero .logo{animation:down .8s ease-out both}
+.hero .pre,.hero-checks{animation:up .7s .15s ease-out both}
+.hero h1{animation:up .8s .3s ease-out both}
+.hero .sub{animation:up .8s .5s ease-out both}
+.hero-wrap{animation:zoom .9s .6s ease-out both}
+.hero-img{animation:float 6s 1.6s ease-in-out infinite}
+.proof-strip span{animation:chip .5s ease-out both}
+.proof-strip span:nth-child(1){animation-delay:1s}.proof-strip span:nth-child(2){animation-delay:1.15s}.proof-strip span:nth-child(3){animation-delay:1.3s}
+.btn{position:relative;overflow:hidden;animation:glow 2.4s ease-in-out infinite}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+.price-box .old{position:relative;text-decoration:none;display:inline-block}
+.price-box .old::after{content:"";position:absolute;right:-4px;left:-4px;top:52%;height:3px;background:var(--cta);transform-origin:right;animation:strike .6s .3s ease-out both}
+.bonus,.mod{transition:transform .25s,box-shadow .25s}
+.bonus,.mod{transition:translate .25s,box-shadow .25s}
+.bonus:hover,.mod:hover{translate:0 -4px;box-shadow:0 16px 30px -22px rgba(62,31,42,.55)}
+/* reveal while scrolling (browsers that support it; otherwise everything is simply visible) */
+@supports (animation-timeline:view()){
+  .rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  .rv-z{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+  .now{animation:pop linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- temporary tools bar (draft only) ---------- */
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(62,31,42,.97);box-shadow:0 -12px 30px -12px rgba(0,0,0,.35);transform:translateY(110%);transition:transform .35s ease;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.stickybar.show{transform:none}
+.sb-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sb-txt{display:flex;flex-direction:column;text-align:right;color:#F6E8E4;line-height:1.3;min-width:0}
+.sb-txt b{color:#fff;font-size:17px}
+.sb-txt span{font-size:14px}
+.sb-txt s{opacity:.65;margin-left:4px}
+.sb-btn{font-size:17px;padding:12px 20px;white-space:nowrap;flex-shrink:0}
+@media (max-width:380px){.sb-btn{font-size:15px;padding:11px 14px}}
+.tools{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));right:auto;bottom:auto;border-radius:999px;z-index:20;background:rgba(62,31,42,.96);color:#fff;font-family:"Assistant",Arial,sans-serif;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:center;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.tools b{color:#F3C9BE}
+.tools button{font:inherit;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.tools button[aria-pressed="true"]{background:#F3C9BE;color:var(--plum);border-color:#F3C9BE;font-weight:800}
+.tools .f-a{font-family:"Rubik"}.tools .f-b{font-family:"Heebo"}.tools .f-c{font-family:"Secular One"}.tools .f-d{font-family:"Fredoka"}
+footer{padding-bottom:110px}
+.imgnum{position:relative}
+.imgbadge{position:absolute;top:8px;right:8px;z-index:3;background:var(--cta);color:#fff;font:800 15px "Assistant",Arial,sans-serif;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.hide-nums .imgbadge{display:none}
+/* black friday sale (until 30.11 midnight) */
+.bf-only{display:none}
+body.bf .bf-only{display:revert}
+body.bf .reg-only{display:none}
+.bfbar{background:linear-gradient(90deg,#2A1118,#3E1F2A 50%,#2A1118);color:#fff;text-align:center;padding:12px 16px 14px}
+.bfbar .t{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.2px}
+.bfbar .t2{font-weight:800;font-size:17px;margin-top:2px}
+.bfbar .t2 em{font-style:normal;color:#F3C9BE;font-size:20px}
+.bfbar .t em{font-style:normal;color:#F3C9BE}
+.bfbar .s{font-size:15px;margin-top:2px;color:#EBD6D9}
+.cd{display:inline-flex;gap:6px;direction:rtl;margin-top:8px}
+.cd div{background:rgba(255,255,255,.1);border:1px solid rgba(243,201,190,.35);border-radius:10px;min-width:52px;padding:4px 6px 3px;line-height:1.1}
+.cd b{display:block;font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.cd small{font-size:12px;color:#F3C9BE}
+.price-box .cd div{background:var(--plum);color:#fff}
+.bf-tag{display:inline-block;margin-top:12px;background:var(--plum);color:#fff;font-weight:800;font-size:15px;padding:5px 14px;border-radius:999px}
+.price-box .mid{font-size:20px;color:#9A7A7F;text-decoration:line-through;margin-top:4px}
+.bf-end{font-size:14px;font-weight:700;color:var(--plum);margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="bfbar bf-only" role="region" aria-label="מבצע בלאק פריידי"><div class="t">🖤 מבצע בלאק פריידי 🖤</div><div class="t2">כל הקורס ב־<em>247 ש"ח</em> במקום 690 ש"ח</div><div class="s">רק עד יום שני, 30.11, בחצות</div><div class="cd" data-cd></div></div>
+
+<!-- 1. HERO -->
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-text">
+    <img class="logo" src="img/00.png" alt="Quick Tips מאת יובל מוש">
+    <div class="pre">לכל מניקוריסטית שניסתה טיפסים הפוכים מסרטון באינסטגרם… ויום אחרי, זה נשבר</div>
+    <h1>איך לבנות ציפורן דקה וחזקה בטיפס הפוך, שמחזיקה ולא נשברת</h1>
+    <ul class="hero-checks">
+      <li><span>✓</span> בלי לשבת שעה על שיופים</li>
+      <li><span>✓</span> בלי נזילות לעור ומתחת לציפורן</li>
+      <li><span>✓</span> בלי מבנה אנטומי מעל</li>
+    </ul>
+    <p class="sub">לקח לי 7 קורסים ואלפי שקלים להבין את מה שאף סרטון לא מראה.<br><b>כאן אני פורשת לך הכול, שלב אחרי שלב.</b></p>
+    <div class="cta-block"><a class="btn" href="https://secure.cardcom.solutions/EA/EA5/tPq4xzmL0qPQJeuxzxCw/PaymentSP">אני רוצה ללמוד את השיטה</a>
+      <div class="trust"><span>⚡ הקורס אצלך במייל תוך דקות</span><span>♾️ לכל החיים</span><span>💬 מענה אישי ממני</span></div>
+    </div>
+    <blockquote class="hero-quote">"את פשוט כמה רמות מעל כולן כאן"<cite>תלמידה בקורס</cite></blockquote>
+  </div>
+  <div class="hero-media">
+    <div class="hero-wrap duo">
+      <figure class="vcard v1"><video class="hero-vid" src="img/pull.mp4?v=2" poster="img/pull.jpg?v=2" width="864" height="1080" autoplay muted loop playsinline aria-label="שליפת הטיפס"></video><figcaption>שליפת הטיפס</figcaption></figure>
+      <figure class="vcard v2"><video class="hero-vid" src="img/final.mp4?v=2" poster="img/final.jpg?v=2" width="864" height="1080" autoplay muted loop playsinline aria-label="התוצאה הסופית"></video><figcaption>התוצאה הסופית</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- STATS -->
+<section class="statband"><div class="wrap">
+  <div class="sb"><b>1:1</b><span>מענה אישי בווטסאפ</span></div>
+  <div class="sb"><b>32</b><span>שיעורים מצולמים מקרוב</span></div>
+  <div class="sb"><b>4</b><span>פרקים + 6 מתנות</span></div>
+  <div class="sb"><b>∞</b><span>גישה לכל החיים</span></div>
+</div></section>
+
+<!-- 2. LEAD -->
+<section style="padding-top:20px"><div class="wrap lines">
+  <h2>אם הגעת לפה, אני מהמרת שכבר ראית את השיטה</h2>
+  <p>שכבה דקה של חומר בתוך הטיפס.</p>
+  <p>להניח על הציפורן. לייבש.</p>
+  <p>להוריד את הטיפס, וואלה.</p>
+  <div class="gap"></div>
+  <p><b>נראה כל כך קל, נכון?</b></p>
+  <p>ואז ניסית לבד, ו…</p>
+  <ul class="qs">
+    <li>הבנייה יצאה עבה, ונאלצת לשייף ולשייף?</li>
+    <li>החומר נזל לעור ולצדדים?</li>
+    <li>נשארו חוסרים ליד העור או בצדדים?</li>
+    <li>או הכי מתסכל: הלקוחה חזרה אחרי יומיים עם ציפורן שבורה?</li>
+  </ul>
+  <p>אם ענית "כן" על אחד מאלה,</p>
+  <p><b>זה לא בגלל שאת לא מספיק טובה.</b></p>
+  <p>זה כי אף אחד לא הראה לך את החלק שלא מצלמים.</p>
+  <p class="whisper">(ואני יודעת, כי בדיוק ככה זה היה אצלי.)</p>
+</div></section>
+
+<!-- 3. STORY — I was just like you -->
+<section style="padding-top:10px"><div class="wrap lines">
+  <h3 class="hook">"אוקיי, זה קל!" אמרתי לעצמי</h3>
+  <p>גם אני ראיתי את השיטה באינסטגרם.</p>
+  <p>כל כך התלהבתי, שמיד התקשרתי לבת דודה שלי:</p>
+  <p><b>"מצאתי שיטה חדשה ומטורפת! תבואי!"</b></p>
+
+  <h3 class="hook">ואז הגיע היום שאחרי…</h3>
+  <p>היא הגיעה, בניתי לה ציפורניים בפעם הראשונה,</p>
+  <p>והייתי בטוחה שזה יצא מושלם.</p>
+  <p><b>יום אחרי, הכול נשבר לה ונפל.</b></p>
+  <img class="fig" src="img/02.png" alt="הציפורניים שנשברו והודעה מבת הדודה" width="949" height="536">
+  <p class="cap">ההודעה שקיבלתי למחרת: "החלק הכי עדין שהיה… חלש מאוד"</p>
+  <p>היום אני צוחקת על זה.</p>
+  <p>אבל אז הייתי <b>ממש מתוסכלת.</b></p>
+  <p>הבנתי שיש פה משהו שאני מפספסת.</p>
+</div></section>
+
+<!-- 4. FALSE PATH -->
+<section style="padding-top:10px"><div class="wrap lines">
+  <h3 class="hook">אז עשיתי מה שכל אחת הייתה עושה</h3>
+  <p>קניתי קורס ממאסטרית רוסייה.</p>
+  <p>ועוד אחד.</p>
+  <p>ועוד אחד.</p>
+  <p class="big-line" style="margin:14px 0">בסוף, 7 קורסים.</p>
+  <img class="fig" src="img/03.png" alt="חשבוניות מהקורסים שקניתי" width="336" height="189" style="max-width:340px">
+  <p class="cap">(חלק מהחשבוניות. כן, זה הצטבר לאלפי שקלים)</p>
+  <p>רוב הקורסים לא באמת לימדו אותי <b>איך</b> עושים את זה.</p>
+  <p>אבל מכל אחד לקחתי עוד חתיכה,</p>
+  <p>ובשלב מסוים <b>הבנתי כמה טעויות עשיתי.</b></p>
+  <p>עוד לפני שבכלל שמתי חומר.</p>
+  <p class="big-line">הייתי בשוק.</p>
+</div></section>
+
+<!-- 5. THE SECRET -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="secret lines">
+    <p class="pre" style="margin-bottom:10px">הטעות הראשונה, ואולי גם שלך</p>
+    <p>חשבתי שצריך לבחור טיפס שיושב <b>בול</b> על הציפורן הטבעית.</p>
+    <p>האמת? צריך לבחור טיפס <b>גדול יותר</b> מהציפורן.</p>
+    <div class="gap"></div>
+    <p class="q">כי הטיפס הוא לא מה שיושב על הציפורן.<br>החומר שבתוכו יושב עליה.</p>
+    <img class="fig" src="img/04.png" alt="בחירת טיפס נכונה מול לא נכונה" width="310" height="310" style="max-width:300px">
+    <p>כשבחרתי טיפס בגודל המדויק של הציפורן,</p>
+    <p><b>הבנייה תמיד יצאה דקה מדי, ונשברה.</b></p>
+  </div>
+  <div class="lines">
+    <p>וזו רק טעות אחת.</p>
+    <p>גיליתי <b>עולם שלם של כללי יסוד</b></p>
+    <p>שכל מי שרוצה להצליח בטיפסים הפוכים חייבת להכיר לפני.</p>
+  </div>
+</div></section>
+
+<!-- 5b. BEFORE / NOW + TIME MATH -->
+<section style="padding-top:0"><div class="wrap">
+  <h2>ומה זה שינה אצלי בסטודיו?</h2>
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bar-lab">לפני השיטה<small>שיופים ותיקונים</small></div>
+      <div class="bar-track"><div class="bar long"><span>3 עד 3.5 שעות</span></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lab">עם השיטה<small>כמעט בלי שיוף</small></div>
+      <div class="bar-track"><div class="bar short"><span>שעה וחצי עד שעתיים</span></div></div>
+    </div>
+    <p class="bar-note">זמן לבנייה אחת, אצלי בסטודיו</p>
+  </div>
+</div></section>
+
+<!-- 6. DEMAND PROOF -->
+<section style="padding-top:10px"><div class="wrap lines">
+  <h2>ואז התחילו להגיע ההודעות</h2>
+  <p>כל פעם שהעליתי עבודה, התיבה שלי התמלאה:</p>
+  <img class="fig" src="img/05.jpg" alt="הודעות מבנות ששואלות איך עושים טיפסים הפוכים" width="434" height="312">
+  <p class="cap">שאלו אם אני מוציאה קורס, איך אני עושה השלמות, ואם יש מישהי שאני ממליצה ללמוד אצלה</p>
+  <p>אז החלטתי להרים את הכפפה,</p>
+  <p>ולארוז את כל מה שלמדתי, את כל הטעויות ואת כל הפתרונות</p>
+  <p><b>לתכנית אחת, מסודרת, מא' ועד ת'.</b></p>
+  <div class="cta-block"><a class="btn" href="https://secure.cardcom.solutions/EA/EA5/tPq4xzmL0qPQJeuxzxCw/PaymentSP">תראי לי מה יש בתכנית</a></div>
+</div></section>
+
+<!-- 7. REVEAL (stage) -->
+<section class="stage"><div class="wrap">
+  <div class="pre">גאה להציג לך</div>
+  <h2 style="font-size:clamp(34px,8vw,52px)">QUICK TIPS</h2>
+  <p style="font-size:20px">התכנית הדיגיטלית שתלמד אותך לבנות ציפורניים ולעשות השלמות<br><b>בשיטת הטיפסים ההפוכים: הכי קלה, מהירה ומדויקת</b></p>
+  <img class="mock" src="img/06.png?v=2" alt="הקורס במחשב, בטלפון ובטאבלט" width="870" height="518">
+  <div class="stats">
+    <div class="stat"><div class="n">32</div><div class="l">שיעורים מצולמים</div></div>
+    <div class="stat"><div class="n">∞</div><div class="l">גישה לכל החיים</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">מכשירים: טלפון ומחשב</div></div>
+    <div class="stat"><div class="n">250</div><div class="l">תלמידות כבר בפנים</div></div>
+    <div class="stat"><div class="n">1:1</div><div class="l">מענה ממני בווטסאפ</div></div>
+    <div class="stat"><div class="n">✦</div><div class="l">תעודת סיום</div></div>
+  </div>
+  <div class="see">
+    <h3>את רואה כל תנועה, כאילו את יושבת לידי</h3>
+    <div class="see-grid">
+      <div><div class="si">🔍</div><b>מצולם מקרוב</b><span>המצלמה צמודה לציפורן, כך שרואים בדיוק כמה חומר, איפה ואיך</span></div>
+      <div><div class="si">✏️</div><b>סימונים על המסך</b><span>חצים וקווים מראים לך בדיוק לאן להסתכל ומה לתקן</span></div>
+      <div><div class="si">✨</div><b>הדמיות להבנה</b><span>אנימציות שמסבירות מה קורה בתוך הטיפס, גם מה שהעין לא רואה</span></div>
+    </div>
+  </div>
+  <ul class="xv">
+    <li><span class="x">✘</span> בלי שיופים מיותרים</li>
+    <li><span class="x">✘</span> בלי מבנה אנטומי מעל</li>
+    <li><span class="v">✔</span> הכי דק, והכי חזק</li>
+    <li><span class="v">✔</span> רק סידור צורה וסגירות קטנות</li>
+  </ul>
+</div></section>
+
+<!-- 8. MODULES -->
+<section><div class="wrap">
+  <h2>מה מחכה לך בפנים?</h2>
+  <p style="margin-bottom:26px">4 פרקים, 32 שיעורים, ובכל אחד מהם <b>אני עובדת מול המצלמה, מקרוב, צעד אחרי צעד</b>, עם סימונים והדמיות שעוזרים להבין כל שלב.</p>
+
+  <div class="mod">
+    <div class="tag">פרק 1</div>
+    <h3>ארגז הכלים</h3>
+    <p class="what">הציוד המדויק שהשיטה צריכה, ומה סתם מיותר</p>
+    <img src="img/07.png" alt="" width="451" height="255">
+    <p class="frac">הנה רק חלק ממה שתלמדי:</p>
+    <ul>
+      <li>איך לבחור <b>ג'ל בנייה</b> שמתאים בדיוק לשיטה</li>
+      <li>ההבדלים בין <b>פנסי הייבוש</b>, ואיזה מתאים לך</li>
+      <li>ראשי שיוף, פצירות ומכחולים: מה באמת צריך על השולחן</li>
+    </ul>
+  </div>
+
+  <div class="mod">
+    <div class="tag">פרק 2</div>
+    <h3>סוד ההתאמה</h3>
+    <p class="what">כאן נופלות רוב הבנות, עוד לפני שהן שמות חומר</p>
+    <img src="img/08.png?v=2" alt="שיעור מהקורס: מדידת המרווח בין הטיפס לציפורן" width="1043" height="621">
+    <p class="frac">הנה רק חלק ממה שתלמדי:</p>
+    <ul>
+      <li>איך <b>להתאים טיפס</b> למבני ציפורניים שונים</li>
+      <li>למה טיפס "בול בגודל" הוא בדיוק הטעות</li>
+      <li>הסוד ל<b>החתמה מושלמת</b> בלי חוסרים</li>
+    </ul>
+  </div>
+  <figure class="note"><span class="tape"></span><img src="img/t3.png" alt="הודעה מתלמידה על ההסבר המפורט של התאמת הטיפסים" width="330" height="470"><figcaption>"ההסבר המפורט על הטיפסים ואיך להתאים לכל ציפורן קנה אותי"</figcaption></figure>
+
+  <div class="mod">
+    <div class="tag">פרק 3</div>
+    <h3>שקד מודרני מאפס</h3>
+    <p class="what">בנייה מלאה על מודליסטית, בצורת שקד מודרני, מא' ועד ת'</p>
+    <img src="img/09.png?v=2" alt="שיעור מהקורס: סימון נקודות הצמיחה על הציפורן" width="1042" height="621">
+    <p class="frac">הנה רק חלק ממה שתלמדי:</p>
+    <ul>
+      <li>טכניקה שלא צריכה <b>חיזוק נוסף במבנה אנטומי</b></li>
+      <li>איך להניח את החומר בטיפס <b>אחיד ומדויק</b></li>
+      <li>הנחה על הציפורן <b>בלי נזילות ובלי חוסרים</b></li>
+      <li>שיוף מינימלי: רק צורה, דיקוק מתחת לקצה, ולפעמים מגע קל ליד העור</li>
+      <li>ואפילו מריחת צבע וטופ</li>
+    </ul>
+  </div>
+  <figure class="note tilt-l"><span class="tape"></span><img src="img/t2.png" alt="הודעה מתלמידה: את פשוט כמה רמות מעל כולן כאן" width="330" height="330"><figcaption>"את פשוט מביאה את רוסיה לישראל"</figcaption></figure>
+
+  <div class="mod">
+    <div class="tag">פרק 4</div>
+    <h3>המילוי</h3>
+    <p class="what">מילוי בטיפס הפוך, ומתי בכלל כדאי לעשות אותו</p>
+    <img src="img/11.png" alt="" width="449" height="253">
+    <p class="frac">הנה רק חלק ממה שתלמדי:</p>
+    <ul>
+      <li>מילוי באותה טכניקה, <b>בלי מבנה אנטומי מעל</b></li>
+      <li>איך לשמור על <b>צורה סימטרית</b> גם במילוי</li>
+    </ul>
+  </div>
+  <figure class="note"><span class="tape"></span><img src="img/t1.png" alt="הודעות מתלמידות על הקורס" width="310" height="538"><figcaption>"את שופכת שם מידע"</figcaption></figure>
+  <div class="cta-block"><a class="btn" href="https://secure.cardcom.solutions/EA/EA5/tPq4xzmL0qPQJeuxzxCw/PaymentSP">אני רוצה את כל הפרקים</a></div>
+</div></section>
+
+<!-- 9. BONUSES -->
+<section style="padding-top:10px"><div class="wrap">
+  <h2>וזה עוד לא הכול 💎</h2>
+  <p>כשאת מצטרפת, את מקבלת ממני במתנה גם את כל אלה:</p>
+  <div class="bonus-grid">
+    <div class="bonus"><img src="img/12.jpeg" alt="" width="250" height="250"><h4>אומברה בתוך הטיפס</h4><p>האומברה מוכנה כבר בטיפס. חיסכון ענק בזמן</p></div>
+    <div class="bonus"><img src="img/13.jpeg" alt="" width="250" height="250"><h4>אומברה הפוך</h4><p>2 שלבים פשוטים, בכל צבע ובכל צורה</p></div>
+    <div class="bonus"><div class="soon-wrap"><img src="img/14.jpeg?v=2" alt="ציפורן בטיפס הפוך עם נצנצים כסופים בקצה" width="250" height="250"><span class="soon">בקרוב</span></div><h4>קישוט אקווריום</h4><p>בשיטה הכי מהירה שיש, בלי לשבת על זה שעות</p></div>
+    <div class="bonus"><img src="img/17.jpeg" alt="" width="250" height="250"><h4>פרק בעיות ופתרונות</h4><p>פתרונות לבעיות נפוצות שנתקלים בהן במהלך העבודה</p></div>
+    <div class="bonus"><img src="img/15.jpeg" alt="" width="250" height="250"><h4>קבוצת ווטסאפ</h4><p>לשתף, לשאול, ולקבל ממני מענה אישי</p></div>
+    <div class="bonus"><img src="img/16.png" alt="" width="250" height="250"><h4>קופון הנחה למוצרים</h4><p>מחיר מיוחד לתלמידות הקורס, באתר יובל מוש</p></div>
+  </div>
+  <div class="swipe">החליקי לעוד מתנות ←</div>
+  <img class="cert" src="img/18.jpg" alt="תעודת סיום הקורס" width="443" height="313">
+  <p class="cap">ובסוף? תעודת סיום עם השם שלך</p>
+</div></section>
+
+<!-- 10. TESTIMONIALS -->
+<section style="padding-top:10px"><div class="wrap lines">
+  <h2>250 מניקוריסטיות כבר בפנים. הנה מה שהן כותבות לי</h2>
+  <img class="fig" src="img/19.png" alt="הודעות מתלמידות על הקורס" width="952" height="538">
+  <p class="cap">"את פשוט כמה רמות מעל כולן כאן" · "תקחי מחיר רציני על הקורס הזה"</p>
+  <p>✅ בנות שכבר עבדו בטיפסים, וגילו מה היה חסר להן</p>
+  <p>✅ בנות שקנו קורסים אחרים, ואמרו שפה הכול סוף סוף מפורט</p>
+  <h3 class="hook" style="margin-top:40px">ומה שהכי חשוב: מה הן בונות אחרי הקורס 👀</h3>
+  <div class="gallery">
+    <figure><img src="img/s1.jpg" alt="עבודה של תלמידה: שקד ארוך בנוד מנצנץ" width="720" height="900"><figcaption>עבודה של תלמידה</figcaption></figure>
+    <figure><video src="img/s2.mp4" poster="img/s2.jpg" width="720" height="900" autoplay muted loop playsinline aria-label="עבודה של תלמידה: שקד בלילך עם נקודות"></video><figcaption>עבודה של תלמידה</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 11b. PERSONAL LETTER -->
+<section style="padding-top:10px"><div class="wrap">
+  <div class="letter lines">
+    <h2>רגע לפני שאת מחליטה</h2>
+    <p>אני זוכרת בדיוק את התחושה.</p>
+    <p>לראות באינסטגרם ציפורניים מושלמות, לנסות לבד,</p>
+    <p>ולקבל הודעה למחרת שהכול נשבר.</p>
+    <div class="gap"></div>
+    <p>שילמתי על 7 קורסים כדי לחבר את התמונה.</p>
+    <p><b>את לא צריכה לעבור את כל הדרך הזו.</b></p>
+    <div class="gap"></div>
+    <p>בניתי את Quick Tips כדי שכל מניקוריסטית בארץ תוכל ללמוד את השיטה נכון,</p>
+    <p>במחיר שלא עוצר אותה,</p>
+    <p>ותצא מהסטודיו עם בנייה שהיא גאה בה.</p>
+    <div class="sign">יובל מוש<small>מניקוריסטית ומדריכה · Quick Tips</small></div>
+  </div>
+</div></section>
+
+<!-- 11. WHO FOR -->
+<section style="padding-top:10px"><div class="wrap">
+  <h2>התכנית הזו לא מתאימה לכל אחת</h2>
+  <p>היא בנויה בשביל:</p>
+  <ul class="for">
+    <li>✦ <b>מניקוריסטיות שכבר עובדות</b> תקופה בתחום, עם עבודות ברמה טובה</li>
+    <li>✦ מי שרוצה <b>לשדרג את הרמה</b> ולעבור לשלב הבא עם טיפסים הפוכים</li>
+    <li>✦ מדריכות שרוצות <b>טכניקה חדשה</b> ולחדד מיומנויות</li>
+  </ul>
+  <div class="notfor">אם את רק בתחילת הדרך ועוד לא עובדת על לקוחות, <b>התכנית הזו מוקדמת בשבילך.</b> עדיף לחזור אליה אחרי שתצברי ניסיון.</div>
+</div></section>
+
+<!-- 12. PRICE (stage) -->
+<section class="stage" id="price"><div class="wrap">
+  <h2>אז כמה זה עולה?</h2>
+  <p>בואי נעשה חשבון רגע.</p>
+  <div class="anchor">
+    <div><span>לימוד פרונטלי של השיטה, ליום אחד</span><span>1,000 עד 6,000 ש"ח</span></div>
+    <div><span>מה שאני שילמתי על 7 קורסים</span><span>אלפי שקלים</span></div>
+    <div><span>ניסוי וטעייה על לקוחות אמיתיות</span><span>לקוחות שלא חוזרות</span></div>
+  </div>
+  <p class="whisper">(בדקתי את המחירים בעצמי.)</p>
+  <div class="price-box">
+    <div>המחיר הרגיל של התכנית</div>
+    <div class="old">690 ש"ח</div>
+    <div style="margin-top:10px;font-weight:800;color:var(--plum)">המחיר שלך היום:</div>
+    <div class="reg-only"><div class="now">349 <small>ש"ח</small></div></div>
+    <div class="bf-only"><div class="bf-tag">🖤 מחיר בלאק פריידי</div><div class="now" style="margin-top:8px">247 <small>ש"ח</small></div></div>
+    <div class="pay3">או 3 תשלומים של כ־<span class="reg-only">116</span><span class="bf-only">82</span> ש"ח</div>
+    <div class="bf-only"><div class="bf-end">המחיר חוזר ל־349 ש"ח בעוד:</div><div class="cd" data-cd></div></div>
+    <p style="margin-top:18px;font-weight:800;color:var(--plum)">מה את מקבלת:</p>
+    <ul class="stack">
+      <li><span>✅ Quick Tips: 4 פרקים, 32 שיעורים מצולמים מקרוב</span><span>690 ש"ח</span></li>
+      <li><span>💎 אומברה בתוך הטיפס</span><span>במתנה</span></li>
+      <li><span>💎 אומברה הפוך</span><span>במתנה</span></li>
+      <li><span>💎 קישוט אקווריום (בקרוב)</span><span>במתנה</span></li>
+      <li><span>💎 פרק בעיות ופתרונות</span><span>במתנה</span></li>
+      <li><span>💎 קבוצת ווטסאפ עם מענה אישי ממני</span><span>במתנה</span></li>
+      <li><span>💎 קופון הנחה למוצרים</span><span>במתנה</span></li>
+      <li><span>🎓 תעודת סיום</span><span>✓</span></li>
+    </ul>
+    <p style="font-weight:700">אצלי בסטודיו, בנייה פשוטה בטיפס הפוך מתחילה ב־380 ש"ח,<br>ועם עיצוב יכולה להגיע גם ל־600 ש"ח, ואפילו הרבה יותר.<br><b>בנייה אחת, והקורס כבר מכוסה.</b></p>
+    <a class="btn" href="https://secure.cardcom.solutions/EA/EA5/tPq4xzmL0qPQJeuxzxCw/PaymentSP">אני בפנים! תשלחי לי את הקורס</a>
+    <div class="secure"><span>🔒 תשלום מאובטח</span><span>⚡ הקורס במייל תוך דקות</span><span>♾️ לכל החיים</span></div>
+  </div>
+</div></section>
+
+<!-- 13. FAQ -->
+<section><div class="wrap">
+  <h2>שאלות שאולי שאלת את עצמך</h2>
+  <details><summary>מתי הקורס יגיע אליי?</summary><p>דקות ספורות אחרי התשלום, ישר למייל. לא הגיע? כדאי לבדוק בתיקיית הספאם או בקידומי מכירות.</p></details>
+  <details><summary>אפשר באמת ללמוד מקורס דיגיטלי, בלי מורה לידי?</summary><p>כן. כל שלב מצולם מקרוב, עם סימונים על המסך והדמיות שמסבירות מה קורה בתוך הטיפס. לפעמים רואים אפילו יותר טוב מאשר כשיושבים ליד המורה. אפשר לחזור על כל סרטון כמה שצריך ולהתקדם בקצב שלך. ואם נתקעת, יש את קבוצת הווטסאפ שבה אני עונה אישית.</p></details>
+  <details><summary>מה ההבדל בין הקורס לסרטונים ברשתות?</summary><p>בסרטונים רואים את התוצאה. בקורס רואים את כל השלבים, מההתחלה ועד הסוף, כולל הכללים שאף אחד לא מצלם. אצלי אין סודות.</p></details>
+  <details><summary>כמה זמן הקורס יהיה פתוח לי?</summary><p>לכל החיים.</p></details>
+  <details><summary>מאיפה צופים?</summary><p>מהטלפון ומהמחשב. אפשר לצפות משני מכשירים.</p></details>
+  <details><summary>יש ליווי? אפשר להתייעץ לפני שקונים?</summary><p>בהחלט. אפשר לשלוח לי הודעה באינסטגרם לפני, ואחרי ההצטרפות יש קבוצת ווטסאפ.</p></details>
+  <details><summary>איפה קונים את הציוד והחומרים?</summary><p>את כל מה שצריך אפשר לקנות באתר יובל מוש, ותלמידות הקורס מקבלות קופון הנחה.</p></details>
+  <details><summary>אפשר לשלם בתשלומים?</summary><p>כן, אפשר לשלם ב־3 תשלומים של כ־<span class="reg-only">116</span><span class="bf-only">82</span> ש"ח.</p></details>
+  <details><summary>יש החזר כספי?</summary><p>לא. בגלל שזה מוצר דיגיטלי שנפתח מיד, אין אפשרות להחזר כספי. אם יש לך התלבטות, תכתבי לי לפני ואשמח לעזור לך להחליט.</p></details>
+</div></section>
+
+<!-- 14. FINAL CTA + FORM -->
+<section id="order" style="padding-top:10px"><div class="wrap">
+  <h2>מוכנה שהבנייה הבאה שלך תחזיק?</h2>
+  <p>ממלאים פרטים, משלימים תשלום,<br><b>ותוך דקות הקורס אצלך במייל.</b></p>
+  <div class="cta-block" style="text-align:center">
+    <a class="btn" href="https://secure.cardcom.solutions/EA/EA5/tPq4xzmL0qPQJeuxzxCw/PaymentSP">אני בפנים! תשלחי לי את הקורס</a>
+    <div class="under-btn" style="text-align:center"><span class="reg-only">349 ש"ח במקום 690 ש"ח · או 3 תשלומים של כ־116 ש"ח</span><span class="bf-only">מחיר בלאק פריידי: 247 ש"ח במקום 690 ש"ח · או 3 תשלומים של כ־82 ש"ח · עד 30.11 בחצות</span> · גישה לכל החיים</div>
+    <div class="secure"><span>🔒 מעבר לדף תשלום מאובטח</span><span>⚡ הקורס במייל תוך דקות</span></div>
+  </div>
+  <div class="ps lines">
+    <p><b>נ.ב.</b> אם הגעת עד לפה, את כנראה כבר יודעת שטיפסים הפוכים זו הדרך שלך.</p>
+    <p>השאלה היא רק אם תמשיכי לנחש לבד,</p>
+    <p>או שתלמדי את זה פעם אחת, נכון. 💗</p>
+    <p>יובל</p>
+  </div>
+</div></section>
+<footer>Quick Tips · יובל מוש</footer>
+
+<div class="stickybar" id="sticky" aria-hidden="true">
+  <div class="sb-in">
+    <div class="sb-txt"><b>Quick Tips</b><span class="reg-only">היום 349 ש"ח <s>690 ש"ח</s></span><span class="bf-only" style="white-space:nowrap">🖤 247 ש"ח במקום <s>690</s></span></div>
+    <a class="btn sb-btn" href="https://secure.cardcom.solutions/EA/EA5/tPq4xzmL0qPQJeuxzxCw/PaymentSP" tabindex="-1">אני רוצה להצטרף</a>
+  </div>
+</div>
+<script>
+/* black friday: on until 30.11.2026 midnight Israel time, then the page goes back to 349 */
+(function(){
+  var END=new Date('2026-12-01T00:00:00+02:00').getTime();
+  var cds=document.querySelectorAll('[data-cd]');
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var left=END-Date.now();
+    if(left<=0){document.body.classList.remove('bf');return false;}
+    document.body.classList.add('bf');
+    var d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4),x=Math.floor(left%6e4/1e3);
+    var html='<div><b>'+d+'</b><small>ימים</small></div><div><b>'+pad(h)+'</b><small>שעות</small></div><div><b>'+pad(m)+'</b><small>דקות</small></div><div><b>'+pad(x)+'</b><small>שניות</small></div>';
+    cds.forEach(function(c){c.innerHTML=html});
+    return true;
+  }
+  if(tick()){var iv=setInterval(function(){if(!tick())clearInterval(iv)},1000);}
+})();
+/* scroll reveal targets */
+document.querySelectorAll('section h2, .lines p, .qs li, .mod, .bonus, .stat, details, .secret, .anchor, .for li, .notfor, .xv li, .inc li, .cta-block').forEach(function(el){el.classList.add('rv')});
+document.querySelectorAll('.fig, .mock, .cert').forEach(function(el){el.classList.add('rv-z')});
+/* count-up numbers */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting) return; io.unobserve(e.target);
+    var el=e.target, end=parseInt(el.textContent,10), t0=null;
+    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/1200,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  })},{threshold:.6});
+  document.querySelectorAll('.stat .n, .sb b').forEach(function(n){ if(/^\d+$/.test(n.textContent.trim())) io.observe(n); });
+}
+/* sticky join bar: shows after the top section, hides near the order form */
+(function(){
+  var bar=document.getElementById('sticky'), hero=document.querySelector('.hero'), order=document.getElementById('order');
+  var pastHero=false, atOrder=false;
+  function upd(){ var on=pastHero&&!atOrder; bar.classList.toggle('show',on); bar.setAttribute('aria-hidden',!on); bar.querySelector('a').tabIndex=on?0:-1; }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;upd();}).observe(hero);
+    new IntersectionObserver(function(e){atOrder=e[0].isIntersecting;upd();},{threshold:.15}).observe(order);
+  }
+})();
+</script>
+
+</body>
+</html>
