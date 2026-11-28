@@ -98,6 +98,8 @@ b,strong{color:var(--plum);font-weight:800}
 .hero-vid{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;background:var(--rose-soft);border:6px solid var(--paper)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:480px;padding-block:10px 24px}
 .vcard{margin:0;position:relative;min-width:0}
+.vcard .hq{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+.vcard .hq.on{opacity:1}
 .vcard .hero-vid{border-width:5px;box-shadow:0 22px 40px -24px rgba(62,31,42,.65)}
 .v1{transform:rotate(-3deg) translateY(18px)}
 .v2{transform:rotate(3deg)}
@@ -358,8 +360,8 @@ html{overflow-x:clip}body{overflow-x:clip}
   </div>
   <div class="hero-media">
     <div class="hero-wrap duo">
-      <figure class="vcard v1"><video class="hero-vid" src="img/pull_xs.mp4?v=5" preload="auto" poster="img/pull.webp?v=4" width="864" height="1080" autoplay muted loop playsinline aria-label="שליפת הטיפס"></video><figcaption>שליפת הטיפס</figcaption></figure>
-      <figure class="vcard v2"><video class="hero-vid" src="img/final_xs.mp4?v=5" preload="auto" poster="img/final.webp?v=4" width="864" height="1080" autoplay muted loop playsinline aria-label="התוצאה הסופית"></video><figcaption>התוצאה הסופית</figcaption></figure>
+      <figure class="vcard v1"><video class="hero-vid" src="img/pull_xs.mp4?v=5" data-hq="img/pull_m.mp4?v=6" preload="auto" poster="img/pull.webp?v=4" width="864" height="1080" autoplay muted loop playsinline aria-label="שליפת הטיפס"></video><figcaption>שליפת הטיפס</figcaption></figure>
+      <figure class="vcard v2"><video class="hero-vid" src="img/final_xs.mp4?v=5" data-hq="img/final_m.mp4?v=6" preload="auto" poster="img/final.webp?v=4" width="864" height="1080" autoplay muted loop playsinline aria-label="התוצאה הסופית"></video><figcaption>התוצאה הסופית</figcaption></figure>
     </div>
   </div>
 </div></section>
@@ -704,6 +706,22 @@ html{overflow-x:clip}body{overflow-x:clip}
 <script>
 /* student video loads only when it gets near the screen */
 (function(){var v=document.querySelector('video[data-src]');if(!v)return;function go(){v.src=v.dataset.src;v.removeAttribute('data-src');v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'400px'});o.observe(v);}else go();})();
+/* hero videos: a light version starts at once, then a sharper one loads in the background and takes over smoothly */
+window.addEventListener('load',function(){
+  document.querySelectorAll('video.hero-vid[data-hq]').forEach(function(lo){
+    var hq=document.createElement('video');
+    hq.className=lo.className+' hq'; hq.muted=true; hq.loop=true; hq.playsInline=true; hq.setAttribute('playsinline',''); hq.setAttribute('muted','');
+    hq.setAttribute('aria-hidden','true'); hq.preload='auto'; hq.src=lo.dataset.hq;
+    hq.addEventListener('canplaythrough',function once(){
+      hq.removeEventListener('canplaythrough',once);
+      try{hq.currentTime=lo.currentTime%(hq.duration||1e9);}catch(e){}
+      var p=hq.play();
+      function show(){hq.classList.add('on'); setTimeout(function(){lo.pause();},500);}
+      if(p&&p.then)p.then(show).catch(function(){}); else show();
+    });
+    lo.parentNode.insertBefore(hq,lo.nextSibling);
+  });
+});
 /* start hero videos right away (some phones wait otherwise) */
 document.querySelectorAll('video.hero-vid').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});
 /* black friday: on until 30.11.2026 midnight Israel time, then the page goes back to 349 */
