@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="קורס דיגיטלי לבניית ציפורניים בטיפסים הפוכים, מאת יובל מוש">
 <meta name="robots" content="noindex">
+<link rel="preload" as="image" href="img/pull.jpg?v=2">
+<link rel="preload" as="image" href="img/final.jpg?v=2">
 <title>Quick Tips – קורס טיפסים הפוכים | יובל מוש</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -356,8 +358,8 @@ html{overflow-x:clip}body{overflow-x:clip}
   </div>
   <div class="hero-media">
     <div class="hero-wrap duo">
-      <figure class="vcard v1"><video class="hero-vid" src="img/pull.mp4?v=2" poster="img/pull.jpg?v=2" width="864" height="1080" autoplay muted loop playsinline aria-label="שליפת הטיפס"></video><figcaption>שליפת הטיפס</figcaption></figure>
-      <figure class="vcard v2"><video class="hero-vid" src="img/final.mp4?v=2" poster="img/final.jpg?v=2" width="864" height="1080" autoplay muted loop playsinline aria-label="התוצאה הסופית"></video><figcaption>התוצאה הסופית</figcaption></figure>
+      <figure class="vcard v1"><video class="hero-vid" src="img/pull.mp4?v=3" preload="auto" poster="img/pull.jpg?v=2" width="864" height="1080" autoplay muted loop playsinline aria-label="שליפת הטיפס"></video><figcaption>שליפת הטיפס</figcaption></figure>
+      <figure class="vcard v2"><video class="hero-vid" src="img/final.mp4?v=3" preload="auto" poster="img/final.jpg?v=2" width="864" height="1080" autoplay muted loop playsinline aria-label="התוצאה הסופית"></video><figcaption>התוצאה הסופית</figcaption></figure>
     </div>
   </div>
 </div></section>
@@ -700,6 +702,8 @@ html{overflow-x:clip}body{overflow-x:clip}
   </div>
 </div>
 <script>
+/* start hero videos right away (some phones wait otherwise) */
+document.querySelectorAll('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});
 /* black friday: on until 30.11.2026 midnight Israel time, then the page goes back to 349 */
 (function(){
   var END=new Date('2026-12-01T00:00:00+02:00').getTime();
